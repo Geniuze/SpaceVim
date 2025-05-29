@@ -67,6 +67,10 @@ function! SpaceVim#layers#gtags#config() abort
   let g:gtags_gtagslabel = s:gtagslabel
   call SpaceVim#plugins#projectmanager#reg_callback(function('s:update_ctags_option'))
   call SpaceVim#plugins#projectmanager#reg_callback(function('s:update_gtags_option'))
+
+  call s:update_ctags_option()
+  call s:update_gtags_option()
+
   if s:auto_update
     augroup spacevim_layer_gtags
       autocmd!
