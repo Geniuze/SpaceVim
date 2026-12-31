@@ -13,12 +13,19 @@ end
 
 source.is_available = function(self)
   -- client is stopped.
-  if self.client.is_stopped() then
+  if self.client:is_stopped() then
     return false
   end
 
   -- client is not attached to current buffer.
-  if not vim.lsp.buf_get_clients(vim.api.nvim_get_current_buf())[self.client.id] then
+  local attached = false
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })) do
+    if client.id == self.client.id then
+      attached = true
+      break
+    end
+  end
+  if not attached then
     return false
   end
 
@@ -46,7 +53,7 @@ end
 
 source.resolve = function(self, completion_item, callback)
   -- client is stopped.
-  if self.client.is_stopped() then
+  if self.client:is_stopped() then
     return callback()
   end
 
@@ -62,7 +69,7 @@ end
 
 source.execute = function(self, completion_item, callback)
   -- client is stopped.
-  if self.client.is_stopped() then
+  if self.client:is_stopped() then
     return callback()
   end
 
@@ -89,11 +96,11 @@ end
 
 source._request = function(self, method, params, callback)
   if self.request_ids[method] ~= nil then
-    self.client.cancel_request(self.request_ids[method])
+    self.client:cancel_request(self.request_ids[method])
     self.request_ids[method] = nil
   end
   local _, request_id
-  _, request_id = self.client.request(method, params, function(arg1, arg2, arg3)
+  _, request_id = self.client:request(method, params, function(arg1, arg2, arg3)
     if self.request_ids[method] ~= request_id then
       return
     end

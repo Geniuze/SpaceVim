@@ -202,7 +202,18 @@ lsp.CompletionItemKind = {
   Operator = 24,
   TypeParameter = 25,
 }
-lsp.CompletionItemKind = vim.tbl_add_reverse_lookup(lsp.CompletionItemKind)
+lsp.CompletionItemKind = (function()
+  local reverse_lookup = {}
+  for k, v in pairs(lsp.CompletionItemKind) do
+    if type(v) == 'number' then
+      reverse_lookup[v] = k
+    end
+  end
+  for k, v in pairs(reverse_lookup) do
+    lsp.CompletionItemKind[v] = k
+  end
+  return lsp.CompletionItemKind
+end)()
 
 ---@class lsp.internal.CompletionItemDefaults
 ---@field public commitCharacters? string[]

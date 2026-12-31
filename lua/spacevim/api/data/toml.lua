@@ -309,7 +309,7 @@ function M._nr2char(nr)
 end
 
 local function is_list(t)
-  return vim.tbl_islist(t)
+  return vim.islist(t)
 end
 
 local function is_table(t)

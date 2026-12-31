@@ -50,7 +50,7 @@ M._on_insert_enter = function()
   local allowed_clients = {}
 
   -- register all active clients.
-  for _, client in ipairs(vim.lsp.get_active_clients()) do
+  for _, client in ipairs(vim.lsp.get_clients()) do
     allowed_clients[client.id] = client
     if not M.client_source_map[client.id] then
       local s = source.new(client)
@@ -61,7 +61,7 @@ M._on_insert_enter = function()
   end
 
   -- register all buffer clients (early register before activation)
-  for _, client in ipairs(vim.lsp.buf_get_clients(0)) do
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
     allowed_clients[client.id] = client
     if not M.client_source_map[client.id] then
       local s = source.new(client)

@@ -146,7 +146,7 @@ end
 ---@return table
 function kit.to_array(value)
   if type(value) == 'table' then
-    if vim.tbl_islist(value) or vim.tbl_isempty(value) then
+    if vim.islist(value) or vim.tbl_isempty(value) then
       return value
     end
   end
@@ -157,14 +157,14 @@ end
 ---@param value any
 ---@return boolean
 function kit.is_array(value)
-  return not not (type(value) == 'table' and (vim.tbl_islist(value) or vim.tbl_isempty(value)))
+  return not not (type(value) == 'table' and (vim.islist(value) or vim.tbl_isempty(value)))
 end
 
 ---Check the value is dict.
 ---@param value any
 ---@return boolean
 function kit.is_dict(value)
-  return type(value) == 'table' and (not vim.tbl_islist(value) or vim.tbl_isempty(value))
+  return type(value) == 'table' and (not vim.islist(value) or vim.tbl_isempty(value))
 end
 
 ---Reverse the array.
